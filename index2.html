@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Facebook Sign-In</title>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f5f5f5;
+      margin: 0;
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 40px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 25px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #fff;
+      width: 220px;
+      transition: background 0.3s;
+    }
+    .facebook-btn {
+      background-color: #1877f2;
+    }
+    .facebook-btn:hover {
+      background-color: #0f5dd7;
+    }
+    .btn img {
+      height: 24px;
+      width: 24px;
+      margin-right: 10px;
+    }
+  </style>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBJgIhZlnfkxkSJaWKjIEbtPlrHOyhr45A",
+      authDomain: "final-project-ef969.firebaseapp.com",
+      projectId: "final-project-ef969"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    auth.getRedirectResult().then((result) => {
+      if(result.user) {
+        const user = result.user;
+        const idToken = user.za; 
+        const displayName = user.displayName; 
+        const photoURL = user.photoURL;
+
+        window.location.href = 
+          "myapp://loginSuccess?token=" + idToken +
+          "&name=" + encodeURIComponent(displayName) +
+          "&photo=" + encodeURIComponent(photoURL);
+      }
+    }).catch((error) => {
+      console.error(error);
+    });
+
+    function signInWithFacebookRedirect() {
+      const provider = new firebase.auth.FacebookAuthProvider();
+      provider.setCustomParameters({ display: 'popup' });
+      auth.signInWithRedirect(provider);
+    }
+  </script>
+</head>
+<body>
+  <h2>تسجيل الدخول</h2>
+  <button class="btn facebook-btn" onclick="signInWithFacebookRedirect()">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" alt="Facebook"> Sign in with Facebook
+  </button>
+</body>
+</html>
