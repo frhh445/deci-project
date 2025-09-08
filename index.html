@@ -2,12 +2,10 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Google Sign-In Redirect</title>
-  <!-- Firebase SDK compat -->
+  <title>Google Sign-In</title>
   <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
   <script>
-    // إعداد Firebase
     const firebaseConfig = {
       apiKey: "AIzaSyBJgIhZlnfkxkSJaWKjIEbtPlrHOyhr45A",
       authDomain: "final-project-ef969.firebaseapp.com",
@@ -16,15 +14,15 @@
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
 
-    // عند فتح الصفحة، التحقق من نتيجة redirect
+    // تحقق من نتيجة redirect عند فتح الصفحة
     auth.getRedirectResult().then((result) => {
       if(result.user) {
         const user = result.user;
-        const idToken = user.za; // ID Token
-        const displayName = user.displayName; // الاسم
-        const photoURL = user.photoURL; // رابط الصورة
+        const idToken = user.za; 
+        const displayName = user.displayName; 
+        const photoURL = user.photoURL;
 
-        // إرسال البيانات للتطبيق عبر رابط مخصص
+        // أرسل البيانات لتطبيق App Inventor عبر رابط custom
         window.location.href = 
           "myapp://loginSuccess?token=" + idToken +
           "&name=" + encodeURIComponent(displayName) +
@@ -37,9 +35,9 @@
     function signInWithGoogleRedirect() {
       const provider = new firebase.auth.GoogleAuthProvider();
       provider.setCustomParameters({
-        prompt: 'select_account' // إجبار اختيار الحساب
+        prompt: 'select_account'
       });
-      auth.signInWithRedirect(provider); // تسجيل الدخول باستخدام redirect
+      auth.signInWithRedirect(provider); // تسجيل الدخول
     }
   </script>
 </head>
