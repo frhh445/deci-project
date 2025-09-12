@@ -52,23 +52,35 @@
       authDomain: "final-project-ef969.firebaseapp.com",
       projectId: "final-project-ef969"
     };
+
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
 
+    // بعد العودة من جوجل
     auth.getRedirectResult().then((result) => {
-      if(result.user) {
+      if (result.user) {
         const user = result.user;
-        const idToken = user.za; 
-        const displayName = user.displayName; 
-        const photoURL = user.photoURL;
+        const idToken = user.accessToken || "";   // ممكن تحتاج refresh
+        const displayName = user.displayName || "";
+        const email = user.email || "";
+        const photoURL = user.photoURL || "";
 
-        window.location.href = 
-          "myapp://loginSuccess?token=" + idToken +
-          "&name=" + encodeURIComponent(displayName) +
-          "&photo=" + encodeURIComponent(photoURL);
+        // إرسال النتيجة إلى MIT App Inventor عبر WebViewString
+        const data = JSON.stringify({
+          token: idToken,
+          name: displayName,
+          email: email,
+          photo: photoURL
+        });
+        if (window.AppInventor) {
+          window.AppInventor.setWebViewString(data);
+        }
       }
     }).catch((error) => {
       console.error(error);
+      if (window.AppInventor) {
+        window.AppInventor.setWebViewString("ERROR:" + error.message);
+      }
     });
 
     function signInWithGoogleRedirect() {
@@ -81,7 +93,8 @@
 <body>
   <h2>تسجيل الدخول</h2>
   <button class="btn google-btn" onclick="signInWithGoogleRedirect()">
-    <img src="https://i.pinimg.com/736x/89/73/d4/8973d4473f428cb78cca39f82c15af3e.jpg" alt="Google"> Sign in with Google
+    <img src="https://i.pinimg.com/736x/89/73/d4/8973d4473f428cb78cca39f82c15af3e.jpg" alt="Google"> 
+    Sign in with Google
   </button>
 </body>
 </html>
